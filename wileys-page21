@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wiley — Portfolio</title>
+  <meta name="description" content="wileys-page is a page where you can download fivem / r6 based in game things." />
+  <meta name="author" content="Wiley" />
+  <meta property="og:title" content="Wiley — Portfolio" />
+  <meta property="og:description" content="Brief description of you or your business. Replace this text." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020;           /* background base */
+      --panel:#121a35;        /* cards/nav */
+      --muted:#a3b1d0;        /* secondary text */
+      --text:#e6efff;         /* primary text */
+      --brand:#0ea5e9;        /* accent */
+      --brand-2:#22d3ee;      /* gradient 2 */
+      --ok:#10b981;           /* success */
+      --ring: rgba(14,165,233,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f6f8ff; --panel:#ffffff; --text:#0b1020; --muted:#4b5563; --shadow: 0 8px 24px rgba(2,6,23,.08); }
+      body { background-image: radial-gradient(600px 600px at 10% -10%, rgba(14,165,233,.12), transparent),
+                                   radial-gradient(700px 700px at 110% 10%, rgba(34,211,238,.10), transparent); }
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0; font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(800px 800px at 20% -10%, rgba(14,165,233,.10), transparent),
+                  radial-gradient(1200px 1200px at 120% 20%, rgba(34,211,238,.08), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      scroll-behavior:smooth;
+    }
+
+    /* Layout */
+    .container{ width:min(1100px, 92%); margin-inline:auto }
+    .grid{ display:grid; gap:24px }
+
+    /* Buttons */
+    .btn{ display:inline-flex; align-items:center; gap:.6rem; padding:.85rem 1.1rem; border-radius:999px; border:1px solid transparent; text-decoration:none; font-weight:600; transition:.2s ease-in-out; box-shadow: var(--shadow); }
+    .btn-primary{ background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#031018; }
+    .btn-secondary{ background:transparent; color:var(--text); border-color:rgba(255,255,255,.18); backdrop-filter: blur(6px); }
+    .btn:hover{ transform:translateY(-2px); box-shadow:0 12px 32px rgba(14,165,233,.25) }
+
+    /* Nav */
+    header{ position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(10px); background: color-mix(in oklab, var(--panel) 80%, transparent); border-bottom:1px solid rgba(255,255,255,.08) }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0 }
+    .brand{ display:flex; align-items:center; gap:.8rem; font-weight:800; letter-spacing:.4px }
+    .brand .logo{ width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow:0 10px 30px rgba(14,165,233,.3) }
+    nav a{ color:var(--text); text-decoration:none; margin-left:1rem; font-weight:600; opacity:.9 }
+    nav a:hover{ opacity:1 }
+    .nav-actions{ display:flex; align-items:center; gap:.5rem }
+    .menu-toggle{ display:none }
+
+    /* Hero */
+    .hero{ padding:80px 0 40px }
+    .hero-wrap{ display:grid; grid-template-columns: 1.2fr .8fr; gap:40px; align-items:center }
+    .hero h1{ font-size: clamp(2.2rem, 4vw, 3.5rem); line-height:1.1; margin:0 0 12px; letter-spacing:-.02em }
+    .hero p{ color:var(--muted); margin:0 0 24px }
+    .hero-card{ background: color-mix(in oklab, var(--panel) 85%, transparent); border:1px solid rgba(255,255,255,.07); padding:24px; border-radius: var(--radius); box-shadow: var(--shadow) }
+    .kp{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px }
+    .kp .pill{ border:1px dashed rgba(255,255,255,.18); padding:10px 12px; border-radius:999px; font-size:.9rem; text-align:center; color:var(--muted) }
+
+    /* Sections */
+    section{ padding:64px 0 }
+    h2{ font-size: clamp(1.5rem, 2.4vw, 2.2rem); letter-spacing:-.01em; margin:0 0 18px }
+    .lead{ color:var(--muted); max-width:65ch }
+
+    /* Cards */
+    .cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:18px; margin-top:18px }
+    .card{ background: color-mix(in oklab, var(--panel) 85%, transparent); border:1px solid rgba(255,255,255,.07); padding:20px; border-radius: var(--radius); box-shadow: var(--shadow) }
+    .card h3{ margin:0 0 6px }
+    .card p{ margin:0; color:var(--muted) }
+
+    /* Gallery */
+    .gallery{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-top:12px }
+    .gallery img{ width:100%; height:200px; object-fit:cover; border-radius: 14px; border:1px solid rgba(255,255,255,.06) }
+
+    /* Contact */
+    form{ display:grid; gap:12px; margin-top:12px }
+    input, textarea{ width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.15); background: color-mix(in oklab, var(--panel) 90%, transparent); color:var(--text); outline:none }
+    input:focus, textarea:focus{ border-color:var(--brand); box-shadow:0 0 0 4px var(--ring) }
+    .form-row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px }
+
+    /* Footer */
+    footer{ padding:26px 0 60px; color:var(--muted) }
+    .foot{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px }
+    .social a{ margin-right:12px; color:var(--muted); text-decoration:none }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-wrap{ grid-template-columns: 1fr }
+      nav{ display:none }
+      .menu-toggle{ display:inline-flex }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> <span>YOUR NAME</span></div>
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#contact">Hire Me</a>
+        <button class="btn btn-primary menu-toggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-wrap">
+        <div>
+          <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">YOUR NAME</span> — I build clean, fast websites.</h1>
+          <p class="lead">Swap this text for a one-liner about what you do. Keep it short and clear. This starter is fully responsive, fast, and easy to customize.</p>
+          <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+            <a class="btn btn-primary" href="#work">See My Work</a>
+            <a class="btn btn-secondary" href="#contact">Get a Quote</a>
+          </div>
+          <div class="kp">
+            <div class="pill">⚡ Fast & SEO‑ready</div>
+            <div class="pill">🛠️ Easy to edit</div>
+            <div class="pill">🧩 Pure HTML/CSS/JS</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Laptop on desk with code" style="width:100%; height:280px; object-fit:cover; border-radius:14px; border:1px solid rgba(255,255,255,.08)">
+          <p style="margin:12px 0 0; color:var(--muted)">Replace this image with your own brand photo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p class="lead">Write 2–3 sentences about yourself or your business. Mention your niche, your location (optional), and what makes you different. Keep it friendly and specific.</p>
+        <div class="cards">
+          <div class="card"><h3>Experience</h3><p>5+ years building modern websites and landing pages.</p></div>
+          <div class="card"><h3>Stack</h3><p>HTML, CSS, JS, React, Tailwind, Node — plus popular no‑code tools.</p></div>
+          <div class="card"><h3>Approach</h3><p>Clean design, fast load times, and clear messaging.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Services</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Landing Pages</h3>
+            <p>High‑converting pages for launches, promos, and sign‑ups.</p>
+          </div>
+          <div class="card">
+            <h3>Business Websites</h3>
+            <p>Simple, fast sites for small businesses and personal brands.</p>
+          </div>
+          <div class="card">
+            <h3>Audits & Speed</h3>
+            <p>Site reviews, fixes, and performance improvements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <h2>Featured Work</h2>
+        <p class="lead">Swap these placeholder images with screenshots of your projects or products. Add short captions that describe the outcome.</p>
+        <div class="gallery" aria-label="Project gallery">
+          <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop" alt="Project 1 placeholder">
+          <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?q=80&w=1200&auto=format&fit=crop" alt="Project 2 placeholder">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Project 3 placeholder">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop" alt="Project 4 placeholder">
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="lead">Ready to chat? Send me a message and I’ll reply soon.</p>
+        <form action="mailto:you@example.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <input required name="Name" placeholder="Name" aria-label="Your name" />
+            <input required type="email" name="Email" placeholder="Email" aria-label="Your email" />
+          </div>
+          <textarea required name="Message" rows="5" placeholder="Tell me about your project" aria-label="Your message"></textarea>
+          <div style="display:flex; gap:.6rem; align-items:center; flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit">Send</button>
+            <a class="btn btn-secondary" href="https://cal.com" target="_blank" rel="noopener">Book a Call</a>
+          </div>
+          <small style="color:var(--muted)">Tip: replace <code>you@example.com</code> with your email, or integrate a free form service later.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> YOUR NAME. All rights reserved.</div>
+      <div class="social" aria-label="Social links">
+        <a href="#" aria-label="Twitter">Twitter</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    toggle?.addEventListener('click', () => {
+      const open = nav.style.display === 'block';
+      nav.style.display = open ? 'none' : 'block';
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Respect reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
+</body>
+</html>
